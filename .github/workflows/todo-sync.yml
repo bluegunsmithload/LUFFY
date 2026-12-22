@@ -21,6 +21,7 @@ jobs:
 
       - name: Apply main-to-dev TODO README updates
         run: |
+          python3 - <<'PY'
           from pathlib import Path
 
           readme = Path("README.md")
@@ -141,8 +142,11 @@ jobs:
           section = text[start:next_section if next_section != -1 else len(text)]
           print(section)
 
+          PY
+
       - name: Show Python TODO markers for verification
         run: |
+          python3 - <<'PY'
           from pathlib import Path
           for path in sorted(Path(".").rglob("*.py")):
               if ".git" in path.parts:
@@ -154,6 +158,8 @@ jobs:
               for number, line in enumerate(lines, 1):
                   if "TODO" in line:
                       print(f"{path}:{number}:{line.strip()}")
+
+          PY
 
       - name: Commit and push README update
         run: |
